@@ -2,8 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { InlineLink, PostBlock } from "@/lib/content";
 
-/** Wraps each link's text, in order, in a Link. Unmatched links are skipped. */
-function withLinks(text: string, links: InlineLink[] = []) {
+/**
+ * Wraps each link's text, in order, in a Link. Unmatched links are skipped.
+ * Also used by AreaContent for the area records' optional `links`.
+ */
+export function withLinks(text: string, links: InlineLink[] = []) {
   const parts: React.ReactNode[] = [];
   let rest = text;
   links.forEach((link, i) => {

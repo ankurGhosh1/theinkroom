@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { withLinks } from "@/components/PostBody";
 import { getNearbyAreas, type ServiceArea } from "@/data/serviceAreas";
 
 interface AreaContentProps {
@@ -42,7 +43,7 @@ export const AreaContent = ({ area }: Readonly<AreaContentProps>) => {
                 Getting around {area.name}
               </h3>
               <p className="text-neutral-400 leading-relaxed">
-                {area.transport}
+                {withLinks(area.transport, area.links)}
               </p>
             </div>
           </div>

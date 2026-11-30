@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import HeroSlider from "@/components/Slider";
 
 const heroImages = [
@@ -38,14 +37,8 @@ export const Hero = () => {
           Custom Tattoo<br />Studio in<br />Kolkata
         </h1>
         <p className="text-neutral-300 text-lg md:text-xl mb-10 max-w-xl mx-auto leading-relaxed">
-          A one-artist studio in Behala, run by Soniya, a{" "}
-          <Link
-            href="/female-tattoo-artist-kolkata"
-            className="text-white underline decoration-red-500 underline-offset-4 hover:text-red-400 transition-colors"
-          >
-            female tattoo artist in Kolkata
-          </Link>
-          .
+          Soniya is a tattoo artist in Kolkata. One studio in Behala, every
+          design drawn from scratch.
         </p>
         <a
           href="https://wa.me/8961248160?text=Hey%20I%20need%20a%20tattoo"

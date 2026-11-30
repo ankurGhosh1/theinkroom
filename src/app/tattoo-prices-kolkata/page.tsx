@@ -259,17 +259,16 @@ export default function TattooPricesKolkata() {
           </p>
           <p className={p}>
             At-home sessions suit small to medium pieces. Larger or
-            multi-session work is usually better in the studio, where the chair
-            and lighting are built for long sittings.
+            multi-session work is usually better at our{" "}
+            <Link href="/tattoo-parlour-in-kolkata" className={link}>
+              tattoo studio in Kolkata
+            </Link>
+            , where the chair and lighting are built for long sittings.
           </p>
           <p className={p}>
             We cover {serviceAreas.length} areas across Kolkata and Howrah,
-            from Behala and Tollygunge to Salt Lake, New Town and Howrah. See
-            the full list of{" "}
-            <Link href="/tattoo-parlour-in-kolkata" className={link}>
-              areas we cover
-            </Link>
-            . Further areas are booked a few days ahead, since the travel is
+            from Behala and Tollygunge to Salt Lake, New Town and Howrah.
+            Further areas are booked a few days ahead, since the travel is
             blocked out as part of the appointment.
           </p>
           <p className={p}>

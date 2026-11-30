@@ -249,11 +249,12 @@ export default function FemaleTattooArtistKolkata() {
           </p>
           <p className={p}>
             At-home sessions have a minimum spend of {pricing.atHomeMinimum} and
-            cover {serviceAreas.length} areas across Kolkata and Howrah. See the{" "}
+            cover {serviceAreas.length} areas across Kolkata and Howrah. If you
+            would rather come in,{" "}
             <Link href="/tattoo-parlour-in-kolkata" className={link}>
-              areas we cover
-            </Link>
-            .
+              our tattoo studio in Kolkata
+            </Link>{" "}
+            is in Behala, and that page lists every area we cover.
           </p>
           <p className={p}>
             For what a tattoo costs here, see our{" "}

@@ -1434,8 +1434,11 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "We are a one-artist custom studio in Behala, Kolkata. Every piece is designed and tattooed by Soniya, a female tattoo artist in Kolkata, and priced as a flat quote per piece after a free consultation.",
-        links: [{ text: "female tattoo artist in Kolkata", href: "/female-tattoo-artist-kolkata" }],
+        text: "We are a one-artist custom tattoo studio in Kolkata, based in Behala. Every piece is designed and tattooed by Soniya, a female tattoo artist in Kolkata, and priced as a flat quote per piece after a free consultation.",
+        links: [
+          { text: "tattoo studio in Kolkata", href: "/tattoo-parlour-in-kolkata" },
+          { text: "female tattoo artist in Kolkata", href: "/female-tattoo-artist-kolkata" },
+        ],
       },
       {
         type: "p",
@@ -1670,7 +1673,8 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Everything above applies in Kolkata. The city has studios across these tiers, and where a studio sits, from the centre to the suburbs, shapes its costs like anywhere else.",
+        text: "Everything above applies in Kolkata. The city has studios across these tiers, and where a studio sits, from the centre to the suburbs, shapes its costs like anywhere else. Whichever tattoo shop in Kolkata you are weighing up, ours included, the questions above still apply.",
+        links: [{ text: "tattoo shop in Kolkata", href: "/tattoo-parlour-in-kolkata" }],
       },
       {
         type: "p",
@@ -1968,8 +1972,11 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Small pieces here start at ₹599, and our tattoo prices in Kolkata set out the typical ranges by size.",
-        links: [{ text: "tattoo prices in Kolkata", href: "/tattoo-prices-kolkata" }],
+        text: "Small pieces here start at ₹599, and our tattoo prices in Kolkata set out the typical ranges by size. Sessions run at our tattoo parlour in Kolkata, in Behala, or at your home.",
+        links: [
+          { text: "tattoo prices in Kolkata", href: "/tattoo-prices-kolkata" },
+          { text: "tattoo parlour in Kolkata", href: "/tattoo-parlour-in-kolkata" },
+        ],
       },
       {
         type: "p",
@@ -2019,7 +2026,8 @@ export const posts: Post[] = [
     blocks: [
       {
         type: "p",
-        text: "A tattoo is an open wound. How it looks in five years depends far more on the two weeks after the session than on the session itself. Most aftercare advice online is written for temperate climates. Kolkata's combination of heat, humidity, dust and a genuinely punishing monsoon changes several things, so it is worth being specific.",
+        text: "A tattoo is an open wound. How it looks in five years depends far more on the two weeks after the session than on the session itself. Most aftercare advice online is written for temperate climates. Kolkata's combination of heat, humidity, dust and a genuinely punishing monsoon changes several things, so it is worth being specific. This guide expands on the aftercare instructions every client of our tattoo studio in Kolkata is given after a session.",
+        links: [{ text: "tattoo studio in Kolkata", href: "/tattoo-parlour-in-kolkata" }],
       },
       {
         type: "h2",

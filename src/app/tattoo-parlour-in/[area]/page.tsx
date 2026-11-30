@@ -70,7 +70,7 @@ export default function AreaPage({ params }: { params: { area: string } }) {
     faqSchema(faqItems),
     breadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Tattoo Parlour in Kolkata", path: "/tattoo-parlour-in-kolkata" },
+      { name: "Tattoo Studio in Kolkata", path: "/tattoo-parlour-in-kolkata" },
       { name: area.name, path },
     ])
   );
@@ -95,7 +95,7 @@ export default function AreaPage({ params }: { params: { area: string } }) {
                 href="/tattoo-parlour-in-kolkata"
                 className="hover:text-red-500 transition-colors"
               >
-                Kolkata
+                Tattoo Studio in Kolkata
               </Link>
             </li>
             <li aria-hidden="true">/</li>

@@ -39,7 +39,14 @@ export const AboutArtist = () => {
                 whoever happens to be free that afternoon.
               </p>
               <p>
-                As a woman running her own tattoo studio in Kolkata, Soniya
+                As a woman running her own{" "}
+                <Link
+                  href="/tattoo-parlour-in-kolkata"
+                  className="text-red-500 hover:text-red-400 transition-colors"
+                >
+                  tattoo studio in Kolkata
+                </Link>
+                , Soniya
                 works with clients getting their first piece, and with women
                 who would simply rather be tattooed by another woman. That shapes how sessions run: more time on the
                 consultation, no pressure to size up, and a genuine
