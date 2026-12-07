@@ -86,6 +86,7 @@ export function tattooParlorSchema({ images = [] }: BusinessSchemaOptions = {}) 
     image: images.map(absolute),
     address: postalAddress(),
     geo: geoCoordinates(),
+    hasMap: siteConfig.googleBusinessProfile,
     openingHoursSpecification: openingHoursSpecification(
       siteConfig.openingHours
     ),

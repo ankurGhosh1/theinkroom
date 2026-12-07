@@ -11,7 +11,7 @@ const dancingScript = Dancing_Script({ subsets: ["latin"], weight: "700" });
 export const Navbar = () => {
   const navigation = [
     { label: "Portfolio", href: "/#portfolio" },
-    { label: "Areas We Serve", href: "/tattoo-parlour-in-kolkata" },
+    { label: "Our Studio", href: "/tattoo-parlour-in-kolkata" },
     { label: "Tattoo Course", href: "/tattoo-course" },
     { label: "Blog", href: "/blog" },
     { label: "FAQs", href: "/#faqs" },

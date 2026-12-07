@@ -18,9 +18,10 @@ import { siteConfig } from "@/data/site";
 export const metadata = createPageMetadata({
   // The root segment does not inherit the layout's title template, so the
   // brand is written out in full here.
-  // "Female tattoo artist in Kolkata" is owned by /female-tattoo-artist-kolkata,
-  // so the homepage targets the studio itself.
-  title: "The Ink Room | Custom Tattoo Studio in Behala, Kolkata",
+  // The homepage targets "tattoo artist in Kolkata". The studio/shop/parlour
+  // cluster is owned by /tattoo-parlour-in-kolkata and "female tattoo artist
+  // in Kolkata" by /female-tattoo-artist-kolkata.
+  title: "Tattoo Artist in Kolkata – Soniya | The Ink Room",
   description: siteConfig.description,
   image: "/img/tattoo16.jpg",
   url: "/",

@@ -24,9 +24,11 @@ export const siteConfig = {
   url: "https://www.theinkroom.in",
   tagline: "Custom tattoo studio in Behala, Kolkata",
   // Homepage meta description, reused verbatim as the business schema
-  // description so the two never drift apart.
+  // description so the two never drift apart. The homepage targets "tattoo
+  // artist in Kolkata"; "tattoo studio in Kolkata" belongs to
+  // /tattoo-parlour-in-kolkata, so it is deliberately not used here.
   description:
-    "The Ink Room is a one-artist custom tattoo studio in Behala, Kolkata. Every piece designed and tattooed by Soniya: fine line, script, floral and minimal work, studio or at home.",
+    "Soniya is a tattoo artist in Kolkata. Custom fine line, script, floral and minimal tattoos at her one-artist studio in Behala, or at home. By appointment.",
 
   founder: {
     name: "Soniya",
@@ -160,6 +162,10 @@ export const siteConfig = {
   // Tracking parameters stripped — this is the canonical place URL.
   googleBusinessProfile:
     "https://www.google.com/maps/place/The+Ink+Room+-+Tattoo+Parlour+Kolkata/data=!4m2!3m1!1s0x0:0xf0fc136b8c6068ca",
+  // Keyless embed of the same listing: 17364775615871346890 is the decimal
+  // form of the place ID 0xf0fc136b8c6068ca above.
+  googleMapsEmbed:
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s17364775615871346890",
 
   analytics: {
     gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-XPHHQE4W71",
@@ -181,6 +187,46 @@ export function formattedAddress() {
   return [streetAddress, locality, "Kolkata", region, postalCode]
     .filter(Boolean)
     .join(", ");
+}
+
+const WEEK = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+function to12Hour(time: string) {
+  const [hourText, minute] = time.split(":");
+  const hour = Number(hourText);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  const display = hour % 12 === 0 ? 12 : hour % 12;
+  return `${display}${minute === "00" ? "" : `:${minute}`} ${suffix}`;
+}
+
+/** "Mon – Sat" when the days run consecutively, otherwise a comma list. */
+function formatDays(days: readonly string[]) {
+  const indices = days.map((day) => WEEK.indexOf(day)).sort((a, b) => a - b);
+  const consecutive = indices.every(
+    (value, i) => i === 0 || value === indices[i - 1] + 1
+  );
+
+  if (consecutive && indices.length > 2) {
+    return `${WEEK[indices[0]].slice(0, 3)} – ${WEEK[
+      indices[indices.length - 1]
+    ].slice(0, 3)}`;
+  }
+  return indices.map((index) => WEEK[index].slice(0, 3)).join(", ");
+}
+
+/** "Mon – Sun: 11 AM – 9 PM". Shared by the footer and the studio page. */
+export function formatHours(slot: OpeningHours) {
+  return `${formatDays(slot.days)}: ${to12Hour(slot.opens)} – ${to12Hour(
+    slot.closes
+  )}`;
 }
 
 export const socialProfileUrls = () =>

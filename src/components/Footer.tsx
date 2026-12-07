@@ -6,51 +6,12 @@ import { PhoneIcon } from "@heroicons/react/24/solid";
 import {
   siteConfig,
   formattedAddress,
+  formatHours,
   whatsappLink,
-  type OpeningHours,
 } from "@/data/site";
 import { serviceAreas } from "@/data/serviceAreas";
 
 const dancingScript = Dancing_Script({ subsets: ["latin"], weight: "700" });
-
-const WEEK = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
-
-function to12Hour(time: string) {
-  const [hourText, minute] = time.split(":");
-  const hour = Number(hourText);
-  const suffix = hour >= 12 ? "PM" : "AM";
-  const display = hour % 12 === 0 ? 12 : hour % 12;
-  return `${display}${minute === "00" ? "" : `:${minute}`} ${suffix}`;
-}
-
-/** "Mon – Sat" when the days run consecutively, otherwise a comma list. */
-function formatDays(days: readonly string[]) {
-  const indices = days.map((day) => WEEK.indexOf(day)).sort((a, b) => a - b);
-  const consecutive = indices.every(
-    (value, i) => i === 0 || value === indices[i - 1] + 1
-  );
-
-  if (consecutive && indices.length > 2) {
-    return `${WEEK[indices[0]].slice(0, 3)} – ${WEEK[
-      indices[indices.length - 1]
-    ].slice(0, 3)}`;
-  }
-  return indices.map((index) => WEEK[index].slice(0, 3)).join(", ");
-}
-
-function formatHours(slot: OpeningHours) {
-  return `${formatDays(slot.days)}: ${to12Hour(slot.opens)} – ${to12Hour(
-    slot.closes
-  )}`;
-}
 
 export function Footer() {
   const navigation = [

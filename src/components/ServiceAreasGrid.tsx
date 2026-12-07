@@ -8,11 +8,16 @@ export const ServiceAreasGrid = () => {
       <Container>
         <div className="text-center mb-16">
           <p className="text-red-500 uppercase tracking-widest text-sm font-bold mb-4">
-            Areas We Serve
+            Studio and at home
           </p>
-          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-neutral-100">
-            Tattoo Services Across Kolkata
+          <h2 className="text-4xl lg:text-5xl font-serif font-bold text-neutral-100 mb-6">
+            Areas we serve
           </h2>
+          <p className="max-w-2xl mx-auto text-neutral-400 text-lg leading-relaxed">
+            At-home appointments reach {serviceAreas.length} areas across
+            Kolkata and Howrah. Each page covers travel time, transport and
+            what to set up at home.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
