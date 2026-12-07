@@ -13,12 +13,15 @@ export const AboutArtist = () => {
     <section className="py-24 border-b border-neutral-800" id="about">
       <Container>
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div className="relative h-[28rem] rounded-2xl overflow-hidden">
+          {/* Portrait box at the photo's own ratio (486×632), capped near its
+              native width so it isn't stretched. */}
+          <div className="relative w-full max-w-sm mx-auto aspect-[243/316] rounded-2xl overflow-hidden">
             <Image
-              src="/img/tattoo16.jpg"
-              alt="Tattoo work by Soniya, founder of The Ink Room in Behala, Kolkata"
+              src="/img/soniya.png"
+              alt="Soniya, founder and tattoo artist at The Ink Room in Behala, Kolkata"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={90}
+              sizes="(max-width: 448px) 100vw, 384px"
               className="object-cover"
             />
           </div>
