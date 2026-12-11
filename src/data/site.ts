@@ -130,6 +130,39 @@ export const siteConfig = {
       { label: "1 to 3 inches", value: "Around ₹1,500" },
       { label: "Larger or custom work", value: "Quoted after consultation" },
     ],
+
+    /**
+     * Starting prices by style and service, shown as the grid on
+     * /tattoo-prices-kolkata. Read prices from here rather than writing them
+     * into a page, so every page shows the same figure.
+     *
+     * - fromPrice: starting price in rupees, shown as "From ₹X". null when the
+     *   card shows priceLabel instead. Every figure ends in 99 by design.
+     * - priceLabel: text shown instead of a number ("Free", "Included").
+     * - icon: a Heroicons 24/solid component name, mapped in
+     *   src/components/ServicePricing.tsx.
+     * - bookAs: completes "I'd like to book ___" in the WhatsApp message and
+     *   the Book button's aria-label.
+     */
+    services: [
+      { slug: "your-own-design", title: "Your Own Design", description: "Bring your idea and Soniya draws it from scratch for your body and placement.", fromPrice: 1499, priceLabel: null, icon: "LightBulbIcon", bookAs: "a tattoo drawn from scratch" },
+      { slug: "portrait", title: "Portrait Tattoos", description: "A portrait of someone you love, worked from your photo.", fromPrice: 7999, priceLabel: null, icon: "UserIcon", bookAs: "a portrait tattoo" },
+      { slug: "anime", title: "Anime Tattoos", description: "Your favourite characters and scenes, in line work or full colour.", fromPrice: 3999, priceLabel: null, icon: "FilmIcon", bookAs: "an anime tattoo" },
+      { slug: "realism", title: "Realism Tattoos", description: "Lifelike black and grey or colour work.", fromPrice: 5999, priceLabel: null, icon: "EyeIcon", bookAs: "a realism tattoo" },
+      { slug: "minimalist", title: "Minimalist Tattoos", description: "Small, simple pieces: a symbol, a word, a few clean lines.", fromPrice: 599, priceLabel: null, icon: "SparklesIcon", bookAs: "a minimalist tattoo" },
+      { slug: "fine-line", title: "Fine Line Tattoos", description: "Detailed, delicate work in thin lines: florals, script and fine illustration.", fromPrice: 1599, priceLabel: null, icon: "PencilIcon", bookAs: "a fine line tattoo" },
+      { slug: "traditional", title: "Traditional Tattoos", description: "Bold lines and classic old-school motifs.", fromPrice: 2999, priceLabel: null, icon: "HeartIcon", bookAs: "a traditional tattoo" },
+      { slug: "japanese", title: "Japanese Tattoos", description: "Dragons, koi, waves and blossoms in the Japanese style.", fromPrice: 6999, priceLabel: null, icon: "CloudIcon", bookAs: "a Japanese tattoo" },
+      { slug: "black-and-grey", title: "Black & Grey", description: "Smooth shading in black ink only.", fromPrice: 3499, priceLabel: null, icon: "MoonIcon", bookAs: "a black and grey tattoo" },
+      { slug: "colour", title: "Colour Tattoos", description: "Full-colour pieces built to stay bright as they heal.", fromPrice: 3999, priceLabel: null, icon: "SwatchIcon", bookAs: "a colour tattoo" },
+      { slug: "mandala", title: "Mandala Tattoos", description: "Symmetrical patterns and dotwork.", fromPrice: 3499, priceLabel: null, icon: "SunIcon", bookAs: "a mandala tattoo" },
+      { slug: "religious", title: "Religious Tattoos", description: "Shiva, Kali, Om and other spiritual designs, drawn with care.", fromPrice: 3999, priceLabel: null, icon: "FireIcon", bookAs: "a religious tattoo" },
+      { slug: "sleeve", title: "Sleeve Tattoos", description: "Half and full sleeves, planned as one design across the arm.", fromPrice: 24999, priceLabel: null, icon: "ArrowsPointingOutIcon", bookAs: "a sleeve tattoo" },
+      { slug: "cover-up", title: "Cover-Up Tattoos", description: "An old tattoo reworked into a new design.", fromPrice: 4999, priceLabel: null, icon: "Square2StackIcon", bookAs: "a cover-up tattoo" },
+      { slug: "touch-up", title: "Touch-Up Tattoos", description: "Faded lines and colour refreshed.", fromPrice: 999, priceLabel: null, icon: "PaintBrushIcon", bookAs: "a tattoo touch-up" },
+      { slug: "consultation", title: "Tattoo Consultation", description: "Talk through your idea and leave with a plan and a quote.", fromPrice: null, priceLabel: "Free", icon: "ChatBubbleLeftRightIcon", bookAs: "a tattoo consultation" },
+      { slug: "aftercare", title: "Aftercare Support", description: "Aftercare instructions and a follow-up check with every tattoo.", fromPrice: null, priceLabel: "Included", icon: "ShieldCheckIcon", bookAs: "an aftercare check" },
+    ],
     /** Pieces above this size need a deposit. */
     depositThreshold: "20 inches",
     depositPercent: "30%",

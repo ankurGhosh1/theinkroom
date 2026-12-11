@@ -2,11 +2,12 @@
 
 ## The studio
 
-- One-artist custom tattoo studio in Behala, Kolkata. Artist: Soniya.
+- One-artist tattoo studio in Behala, Kolkata. Artist: Soniya.
 - All-female studio. Appointment only. Studio sessions and at-home sessions.
-- Styles: fine line, script, floral, geometric, minimal. All custom, no flash.
+- Styles: your own design (drawn from scratch), portrait, anime, realism, minimalist, fine line, traditional, Japanese, black and grey, colour, mandala, religious, sleeves, cover-ups, scar cover-ups and touch-ups. No flash sheets. No piercing.
 - Phone/WhatsApp: +91 89612 48160
 - Positioning: private, unhurried, women-first. NOT the cheapest, NOT a walk-in chain.
+- Services and starting prices live in src/data/site.ts (pricing.services). Never state a price anywhere on the site that isn't read from there.
 
 ## Never invent
 
@@ -29,8 +30,8 @@ If a section needs one of these and you weren't given it, insert
 - No stock-marketing filler: "unleash your story", "journey", "canvas of self-expression".
 - Second person. Direct. Answer the question in the first paragraph, then expand.
 - Indian English, INR, Kolkata-specific references where they genuinely apply.
-- Length should fit the topic. Never pad to hit a number. If a post says what it needs
-  to say in 900 words, ship 900 words. If it needs 2,500, write 2,500.
+- Length should fit the topic. Never pad to hit a number. If a post says what it needs to say in 900 words, ship 900 words. If it needs 2,500, write 2,500.
+- Never use the word "custom". Say "drawn from scratch for you" or "your own design" instead.
 
 ## SEO rules
 

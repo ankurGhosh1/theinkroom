@@ -6,6 +6,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { createPageMetadata } from "@/components/Metadata";
 import { RecentPieces } from "@/components/RecentPieces";
+import { ServicePricing } from "@/components/ServicePricing";
 import type { FaqItem } from "@/components/Faq";
 import { serviceAreas } from "@/data/serviceAreas";
 import { siteConfig, whatsappLink } from "@/data/site";
@@ -13,6 +14,12 @@ import { faqSchema, jsonLdGraph } from "@/lib/schema";
 
 const { pricing } = siteConfig;
 const depositRule = `For tattoos above ${pricing.depositThreshold}, we take a ${pricing.depositPercent} deposit, which is deducted from the final amount.`;
+
+// The minimalist row is shown as a card in the style grid on this page, so it
+// is left out of the ranges table here. The homepage still shows all rows.
+const sizeRanges = pricing.typicalRanges.filter(
+  (range) => range.label !== "Minimalist / tiny pieces"
+);
 
 // Show the price columns only once at least one piece has a price.
 const piecesHavePrices = pricing.recentPieces.some((piece) => piece.price);
@@ -131,7 +138,21 @@ export default function TattooPricesKolkata() {
       </Container>
 
       <Container>
+        {/* Starting prices by style, from siteConfig.pricing.services. */}
         <div className="max-w-2xl mx-auto">
+          <h2 className={h2}>Tattoo prices by style</h2>
+        </div>
+
+        <div className="max-w-5xl mx-auto mb-6">
+          <ServicePricing />
+        </div>
+
+        <div className="max-w-2xl mx-auto">
+          <p className={p}>
+            These are starting prices. Your final price depends on size, detail
+            and placement, and is confirmed at your free consultation.
+          </p>
+
           {/* Typical ranges */}
           <h2 className={h2}>Typical price ranges</h2>
           <p className={p}>
@@ -140,7 +161,7 @@ export default function TattooPricesKolkata() {
             figure is confirmed at consultation before anything is booked.
           </p>
           <dl className="mb-8 bg-neutral-900 border border-neutral-800 rounded-2xl">
-            {pricing.typicalRanges.map((range) => (
+            {sizeRanges.map((range) => (
               <div
                 key={range.label}
                 className="flex flex-wrap justify-between gap-x-6 gap-y-1 px-6 py-4 border-b border-neutral-800 last:border-b-0"
