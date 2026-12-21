@@ -14,9 +14,10 @@ import { serviceAreas, getServiceAreaBySlug } from "@/data/serviceAreas";
 import { getAreaFaq } from "@/lib/areaFaq";
 import {
   breadcrumbSchema,
-  businessAreaServed,
   faqSchema,
   jsonLdGraph,
+  localityPlace,
+  serviceSchema,
   webPageSchema,
 } from "@/lib/schema";
 
@@ -57,22 +58,27 @@ export default function AreaPage({ params }: { params: { area: string } }) {
   const faqItems = getAreaFaq(area);
   const path = `/tattoo-parlour-in/${area.slug}`;
 
+  // Coverage of this locality is a Service provided by the one site-wide
+  // business, never a separate business entity per area.
   const schema = jsonLdGraph(
     webPageSchema({
       name: `Tattoo Parlour in ${area.name}, Kolkata`,
       path,
       description: area.intro,
     }),
-    businessAreaServed([
-      `${area.name}, Kolkata`,
-      ...area.landmarks.map((landmark) => `${landmark}, Kolkata`),
-    ]),
-    faqSchema(faqItems),
-    breadcrumbSchema([
+    breadcrumbSchema(path, [
       { name: "Home", path: "/" },
       { name: "Tattoo Studio in Kolkata", path: "/tattoo-parlour-in-kolkata" },
       { name: area.name, path },
-    ])
+    ]),
+    serviceSchema({
+      name: `Tattoos in ${area.name}`,
+      serviceType: "Tattooing",
+      path,
+      description: area.intro,
+      areaServed: localityPlace(area.name),
+    }),
+    faqSchema(faqItems)
   );
 
   return (

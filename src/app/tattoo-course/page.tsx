@@ -8,14 +8,23 @@ import { JsonLd } from "@/components/JsonLd";
 import { createPageMetadata } from "@/components/Metadata";
 import type { FaqItem } from "@/components/Faq";
 import { siteConfig } from "@/data/site";
-import { breadcrumbSchema, faqSchema, jsonLdGraph } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  jsonLdGraph,
+  schemaIds,
+  webPageSchema,
+} from "@/lib/schema";
+
+const path = "/tattoo-course";
+const description =
+  "Learn tattoo making in Kolkata under Soniya, an experienced female tattoo artist. Hands-on training in machine handling, hygiene protocols, line work, shading and portfolio building.";
 
 export const metadata = createPageMetadata({
   title: "Tattoo Course in Kolkata | Learn Tattoo Making",
-  description:
-    "Learn tattoo making in Kolkata under Soniya, an experienced female tattoo artist. Hands-on training in machine handling, hygiene protocols, line work, shading and portfolio building.",
+  description,
   image: "/img/tattoo3.jpg",
-  url: "/tattoo-course",
+  url: path,
 });
 
 const courseFaqData: FaqItem[] = [
@@ -52,20 +61,21 @@ const courseFaqData: FaqItem[] = [
 ];
 
 /**
- * ⚠️ TODO: add `hasCourseInstance` (with courseMode, courseWorkload, start
- * date) and `offers` (with price) once the batch format and fees are fixed.
- * Google needs both for Course rich results — they are left out rather than
- * guessed at, since inventing them risks a structured-data penalty.
+ * No `offers` or price, by decision: fees are shared on WhatsApp, not
+ * published. Google's Course rich result also wants `offers` and
+ * `hasCourseInstance`, so the Rich Results Test will flag this node as
+ * ineligible for that result. That is expected.
  */
 const courseSchema = {
   "@type": "Course",
+  "@id": `${siteConfig.url}${path}#course`,
   name: "Tattoo Making Course",
   description:
     "Hands-on tattoo making course in Behala, Kolkata covering machine handling, hygiene protocols, line work, shading, and portfolio building.",
-  url: `${siteConfig.url}/tattoo-course`,
+  url: `${siteConfig.url}${path}`,
   inLanguage: "en-IN",
-  provider: { "@id": `${siteConfig.url}/#business` },
-  instructor: { "@id": `${siteConfig.url}/#soniya` },
+  provider: { "@id": schemaIds.business },
+  instructor: { "@id": schemaIds.soniya },
   educationalLevel: "Beginner",
   teaches: [
     "Tattoo machine handling",
@@ -78,13 +88,15 @@ const courseSchema = {
 };
 
 export default function TattooCourse() {
+  // No visible breadcrumb on this page, so the trail follows the URL path.
   const schema = jsonLdGraph(
-    courseSchema,
-    faqSchema(courseFaqData),
-    breadcrumbSchema([
+    webPageSchema({ name: "Tattoo Course in Kolkata", path, description }),
+    breadcrumbSchema(path, [
       { name: "Home", path: "/" },
-      { name: "Tattoo Course", path: "/tattoo-course" },
-    ])
+      { name: "Tattoo Course", path },
+    ]),
+    courseSchema,
+    faqSchema(courseFaqData)
   );
 
   return (

@@ -13,6 +13,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   jsonLdGraph,
+  soniyaRef,
   webPageSchema,
 } from "@/lib/schema";
 
@@ -74,15 +75,21 @@ const bullet =
 const lead = "text-neutral-100 font-bold";
 
 export default function FemaleTattooArtistKolkata() {
-  // The TattooParlor (LocalBusiness) node is emitted site-wide by the root
-  // layout; this page references it by @id instead of duplicating it.
+  // A profile of Soniya. Her Person node and the TattooParlor are emitted
+  // site-wide by the root layout; this page refers to both by @id.
   const schema = jsonLdGraph(
-    webPageSchema({ name: "Female Tattoo Artist in Kolkata", path, description }),
-    faqSchema(artistFaq),
-    breadcrumbSchema([
+    webPageSchema({
+      type: "ProfilePage",
+      name: "Female Tattoo Artist in Kolkata",
+      path,
+      description,
+      mainEntity: soniyaRef(),
+    }),
+    breadcrumbSchema(path, [
       { name: "Home", path: "/" },
-      { name: "Female Tattoo Artist in Kolkata", path },
-    ])
+      { name: "Female Tattoo Artist", path },
+    ]),
+    faqSchema(artistFaq)
   );
 
   return (
@@ -91,46 +98,79 @@ export default function FemaleTattooArtistKolkata() {
 
       <section className="pt-40 pb-12">
         <Container>
-          <div className="max-w-2xl mx-auto">
-            <nav aria-label="Breadcrumb" className="mb-8">
-              <ol className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
-                <li>
-                  <Link href="/" className="hover:text-red-500 transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li className="text-neutral-300">Female Tattoo Artist</li>
-              </ol>
-            </nav>
+          {/* One column below lg, with the photo straight after the H1. From
+              lg up the text sits left and the photo right, beside both the
+              heading and the intro. */}
+          <div className="max-w-2xl mx-auto lg:max-w-5xl lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-x-12">
+            <div className="lg:col-start-1">
+              <nav aria-label="Breadcrumb" className="mb-8">
+                <ol className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+                  <li>
+                    <Link href="/" className="hover:text-red-500 transition-colors">
+                      Home
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li className="text-neutral-300">Female Tattoo Artist</li>
+                </ol>
+              </nav>
 
-            <p className="text-red-500 uppercase tracking-widest text-sm font-bold mb-5">
-              Behala · Kolkata
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-serif font-bold text-neutral-100 leading-tight mb-6">
-              Female Tattoo Artist in Kolkata
-            </h1>
-            <p className="text-neutral-300 text-lg leading-relaxed mb-6">
-              Yes, there is one. Soniya is a female tattoo artist in Kolkata,
-              and The Ink Room is her studio in Behala. It is a one-artist,
-              appointment-only studio, so the woman you talk to about your idea
-              is the woman who tattoos it. Nobody else is in the room unless
-              you bring someone with you.
-            </p>
-            <p className="text-neutral-400 text-lg leading-relaxed mb-8">
-              If you have been searching for a lady tattoo artist near you, or a
-              women tattoo artist in Kolkata specifically, this page explains
-              what that means in practice: how a session runs, the at-home
-              option, the styles Soniya works in, and how to book.
-            </p>
-            <a
-              href={whatsappLink("Hey, I'd like to book a tattoo with Soniya")}
-              target="_blank"
-              rel="noopener"
-              className="inline-block px-10 py-4 text-lg font-medium text-white bg-red-600 hover:bg-red-700 transition-colors rounded-md"
-            >
-              Message Soniya on WhatsApp
-            </a>
+              <p className="text-red-500 uppercase tracking-widest text-sm font-bold mb-5">
+                Behala · Kolkata
+              </p>
+              <h1 className="text-4xl sm:text-5xl font-serif font-bold text-neutral-100 leading-tight mb-6">
+                Female Tattoo Artist in Kolkata
+              </h1>
+            </div>
+
+            {/* Same photo as the homepage hero and AboutArtist, at its own
+                486×632 ratio and capped near that width. */}
+            <div className="mb-8 lg:mb-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <Image
+                src="/img/soniya.png"
+                alt="Soniya, female tattoo artist in Kolkata, at The Ink Room in Behala"
+                width={486}
+                height={632}
+                priority
+                quality={90}
+                sizes="(max-width: 448px) 100vw, (min-width: 1024px) 320px, 384px"
+                className="w-full max-w-sm h-auto rounded-2xl"
+              />
+            </div>
+
+            <div className="lg:col-start-1">
+              <p className="text-neutral-300 text-lg leading-relaxed mb-6">
+                Yes, there is one. Soniya is a female tattoo artist in Kolkata,
+                and The Ink Room is her studio in Behala. It is a one-artist,
+                appointment-only studio, so the woman you talk to about your idea
+                is the woman who tattoos it. Nobody else is in the room unless
+                you bring someone with you.
+              </p>
+              <p className="text-neutral-400 text-lg leading-relaxed mb-8">
+                If you have been searching for a lady tattoo artist near you, or a
+                women tattoo artist in Kolkata specifically, this page explains
+                what that means in practice: how a session runs, the at-home
+                option, the styles Soniya works in, and how to book.
+              </p>
+              <a
+                href={whatsappLink("Hey, I'd like to book a tattoo with Soniya")}
+                target="_blank"
+                rel="noopener"
+                className="inline-block px-10 py-4 text-lg font-medium text-white bg-red-600 hover:bg-red-700 transition-colors rounded-md"
+              >
+                Message Soniya on WhatsApp
+              </a>
+              <p className="mt-6">
+                <a
+                  href={siteConfig.founder.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  Follow Soniya on Instagram
+                </a>
+              </p>
+            </div>
           </div>
         </Container>
       </section>

@@ -34,7 +34,16 @@ export const siteConfig = {
     name: "Soniya",
     jobTitle: "Tattoo Artist",
     bio: "Soniya is the founder and resident artist at The Ink Room, a custom tattoo studio in Behala, Kolkata. She works primarily in fine line, floral, script and minimal styles, and designs every piece from scratch in consultation with the client.",
+    // Soniya's own account: Meet Soniya, /female-tattoo-artist-kolkata, the
+    // footer's "Follow Soniya" link and her Person schema. The studio's
+    // account is in `social` below.
+    instagram: "https://www.instagram.com/thebuckwheattt26/",
+    // Colour photo of Soniya, used for her Person schema.
+    image: "/img/soniya.png",
   },
+
+  // Representative work for the business schema image.
+  businessImages: ["/img/tattoo16.jpg", "/img/tattoo1.jpg", "/img/tattoo9.jpg"],
 
   /**
    * How sessions run, for /female-tattoo-artist-kolkata. Blank values are
@@ -188,7 +197,7 @@ export const siteConfig = {
   social: [
     {
       name: "Instagram",
-      url: "https://www.instagram.com/thebuckwheattt26/",
+      url: "https://www.instagram.com/_theinkroom_/",
     },
   ] as SocialProfile[],
 

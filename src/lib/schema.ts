@@ -1,5 +1,32 @@
-import { siteConfig, socialProfileUrls, type OpeningHours } from "@/data/site";
+import {
+  siteConfig,
+  socialProfileUrls,
+  type OpeningHours,
+} from "@/data/site";
 import type { FaqItem } from "@/components/Faq";
+
+/*
+ * Every JSON-LD node on the site is built here, from src/data/site.ts.
+ *
+ * The root layout emits one site-wide @graph (WebSite, TattooParlor, Person).
+ * Each page emits one more @graph for its own nodes, and refers to the three
+ * site-wide entities by @id only, never by restating them.
+ */
+
+export const schemaIds = {
+  website: `${siteConfig.url}/#website`,
+  business: `${siteConfig.url}/#business`,
+  soniya: `${siteConfig.url}/#soniya`,
+} as const;
+
+const ref = (id: string) => ({ "@id": id });
+
+/** Site-relative path or absolute URL → absolute URL. */
+function absoluteUrl(pathOrUrl: string) {
+  return pathOrUrl.startsWith("http")
+    ? pathOrUrl
+    : `${siteConfig.url}${pathOrUrl}`;
+}
 
 /** Drops keys whose value is empty/undefined so no blank fields ship to Google. */
 function compact<T extends Record<string, unknown>>(obj: T) {
@@ -46,175 +73,217 @@ function openingHoursSpecification(hours: readonly OpeningHours[]) {
   }));
 }
 
-export function personSchema() {
-  return compact({
-    "@type": "Person",
-    "@id": `${siteConfig.url}/#soniya`,
-    name: siteConfig.founder.name,
-    jobTitle: siteConfig.founder.jobTitle,
-    description: siteConfig.founder.bio,
-    worksFor: { "@id": `${siteConfig.url}/#business` },
-    sameAs: socialProfileUrls(),
-  });
-}
+/* ------------------------------------------------------------------ */
+/* Site-wide entities: emitted once, by the root layout.                */
+/* ------------------------------------------------------------------ */
 
-type BusinessSchemaOptions = {
-  /** Representative images for the business (site-relative or absolute). */
-  images?: string[];
-};
-
-/**
- * The canonical business entity, emitted once site-wide from the root layout.
- *
- * `TattooParlor` is a real schema.org type (a subtype of LocalBusiness via
- * HealthAndBeautyBusiness) and gives Google a far more specific signal than
- * the generic LocalBusiness type.
- */
-export function tattooParlorSchema({ images = [] }: BusinessSchemaOptions = {}) {
-  const absolute = (src: string) =>
-    src.startsWith("http") ? src : `${siteConfig.url}${src}`;
-
-  return compact({
-    "@type": "TattooParlor",
-    "@id": `${siteConfig.url}/#business`,
-    name: siteConfig.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    priceRange: siteConfig.priceRange,
-    image: images.map(absolute),
-    address: postalAddress(),
-    geo: geoCoordinates(),
-    hasMap: siteConfig.googleBusinessProfile,
-    openingHoursSpecification: openingHoursSpecification(
-      siteConfig.openingHours
-    ),
-    founder: {
-      "@type": "Person",
-      "@id": `${siteConfig.url}/#soniya`,
-      name: siteConfig.founder.name,
-    },
-    sameAs: socialProfileUrls(),
-    knowsAbout: [
-      "Custom tattoo design",
-      "Fine line tattoos",
-      "Script tattoos",
-      "Floral tattoos",
-      "Tattoo aftercare",
-      "Tattoo training",
-    ],
-  });
-}
-
-/**
- * Location pages attach their coverage to the site-wide business entity by
- * @id rather than restating the whole business node. JSON-LD consumers merge
- * nodes sharing an @id, so this adds areaServed without duplicating (or
- * contradicting) the canonical record in the root layout.
- */
-export function businessAreaServed(areas: string[]) {
+function websiteSchema() {
   return {
-    "@id": `${siteConfig.url}/#business`,
-    areaServed: areas.map((name) => ({ "@type": "Place", name })),
+    "@type": "WebSite",
+    "@id": schemaIds.website,
+    url: siteConfig.url,
+    name: siteConfig.name,
+    inLanguage: "en-IN",
+    publisher: ref(schemaIds.business),
   };
 }
 
 /**
- * A specific service the business offers, provided by the site-wide business
- * entity. No `offers`: prices change, and stale price markup causes Search
- * Console errors.
+ * The one business entity on the site. `TattooParlor` is a schema.org subtype
+ * of LocalBusiness. No other page declares a LocalBusiness of any kind.
+ */
+function tattooParlorSchema() {
+  return compact({
+    "@type": "TattooParlor",
+    "@id": schemaIds.business,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    telephone: siteConfig.phone,
+    image: siteConfig.businessImages.map(absoluteUrl),
+    priceRange: siteConfig.priceRange,
+    address: postalAddress(),
+    geo: geoCoordinates(),
+    openingHoursSpecification: openingHoursSpecification(
+      siteConfig.openingHours
+    ),
+    hasMap: siteConfig.googleBusinessProfile,
+    // The studio's Instagram and its Google Maps listing.
+    sameAs: socialProfileUrls(),
+    founder: ref(schemaIds.soniya),
+  });
+}
+
+function personSchema() {
+  const { founder } = siteConfig;
+
+  return compact({
+    "@type": "Person",
+    "@id": schemaIds.soniya,
+    name: founder.name,
+    jobTitle: founder.jobTitle,
+    image: absoluteUrl(founder.image),
+    worksFor: ref(schemaIds.business),
+    // Soniya's own profiles only; the studio's are on the business node.
+    sameAs: [founder.instagram].filter(Boolean),
+  });
+}
+
+/** The site-wide graph rendered on every page by the root layout. */
+export function siteGraph() {
+  return jsonLdGraph(websiteSchema(), tattooParlorSchema(), personSchema());
+}
+
+/* ------------------------------------------------------------------ */
+/* Page-level nodes.                                                     */
+/* ------------------------------------------------------------------ */
+
+const pageUrl = (path: string) => `${siteConfig.url}${path}`;
+
+/**
+ * Identifies the current page and ties it to the site and the business.
+ * `type` narrows it to a WebPage subtype where the page is one (ProfilePage,
+ * CollectionPage). The page links to its BreadcrumbList by @id.
+ */
+export function webPageSchema({
+  type = "WebPage",
+  name,
+  path,
+  description,
+  mainEntity,
+}: {
+  type?: "WebPage" | "ProfilePage" | "CollectionPage";
+  name: string;
+  path: string;
+  description?: string;
+  mainEntity?: unknown;
+}) {
+  return compact({
+    "@type": type,
+    "@id": pageUrl(path),
+    url: pageUrl(path),
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: ref(schemaIds.website),
+    about: ref(schemaIds.business),
+    breadcrumb: ref(`${pageUrl(path)}#breadcrumb`),
+    mainEntity,
+  });
+}
+
+/** `mainEntity` for a page whose subject is Soniya. */
+export const soniyaRef = () => ref(schemaIds.soniya);
+
+/**
+ * Breadcrumb trail for a page. `path` is the page's own path; the last crumb
+ * is normally that page.
+ */
+export function breadcrumbSchema(
+  path: string,
+  trail: { name: string; path: string }[]
+) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl(path)}#breadcrumb`,
+    itemListElement: trail.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: pageUrl(crumb.path),
+    })),
+  };
+}
+
+/**
+ * A service the business provides. No `offers`: prices are quoted per piece,
+ * and price markup is deliberately kept off the site.
  */
 export function serviceSchema({
   name,
   serviceType,
   path,
   description,
+  areaServed,
 }: {
   name: string;
   serviceType: string;
   path: string;
   description: string;
+  areaServed: unknown;
 }) {
   return {
     "@type": "Service",
-    "@id": `${siteConfig.url}${path}#service`,
+    "@id": `${pageUrl(path)}#service`,
     name,
     serviceType,
     description,
-    url: `${siteConfig.url}${path}`,
-    provider: { "@id": `${siteConfig.url}/#business` },
-    areaServed: { "@type": "City", name: "Kolkata" },
+    url: pageUrl(path),
+    provider: ref(schemaIds.business),
+    areaServed,
   };
 }
 
-/** Identifies the current page and ties it back to the business. */
-export function webPageSchema({
-  name,
-  path,
-  description,
-}: {
-  name: string;
-  path: string;
-  description: string;
-}) {
+/** The city as an areaServed value. */
+export function kolkataPlace() {
+  return { "@type": "City", name: "Kolkata" };
+}
+
+/**
+ * A locality as an areaServed value. Not every area is inside Kolkata
+ * (Howrah), so the place is described by its own name and state rather than
+ * as "<area>, Kolkata".
+ */
+export function localityPlace(name: string) {
   return {
-    "@type": "WebPage",
-    "@id": `${siteConfig.url}${path}`,
-    url: `${siteConfig.url}${path}`,
+    "@type": "Place",
     name,
-    description,
-    isPartOf: { "@id": `${siteConfig.url}/#website` },
-    about: { "@id": `${siteConfig.url}/#business` },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: name,
+      addressRegion: siteConfig.address.region,
+      addressCountry: siteConfig.address.country,
+    },
   };
 }
 
-type ArticleSchemaOptions = {
-  headline: string;
-  description: string;
-  path: string;
-  image: string;
-  publishedAt: string;
-  updatedAt: string;
-};
-
-export function articleSchema({
+export function blogPostingSchema({
   headline,
   description,
   path,
   image,
   publishedAt,
   updatedAt,
-}: ArticleSchemaOptions) {
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  image: string;
+  publishedAt: string;
+  updatedAt: string;
+}) {
   return {
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${pageUrl(path)}#article`,
     headline,
     description,
-    image: image.startsWith("http") ? image : `${siteConfig.url}${image}`,
+    image: absoluteUrl(image),
     datePublished: publishedAt,
     dateModified: updatedAt,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${siteConfig.url}${path}`,
-    },
-    author: { "@id": `${siteConfig.url}/#soniya` },
-    publisher: { "@id": `${siteConfig.url}/#business` },
+    inLanguage: "en-IN",
+    author: ref(schemaIds.soniya),
+    publisher: ref(schemaIds.business),
+    mainEntityOfPage: ref(pageUrl(path)),
   };
 }
 
-export function breadcrumbSchema(trail: { name: string; path: string }[]) {
-  return {
-    "@type": "BreadcrumbList",
-    itemListElement: trail.map((crumb, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: crumb.name,
-      item: `${siteConfig.url}${crumb.path}`,
-    })),
-  };
-}
-
+/**
+ * FAQPage for a visible FAQ. Pass the same items the page renders, so the
+ * answers match the page word for word. Returns undefined for an empty list,
+ * which jsonLdGraph drops.
+ */
 export function faqSchema(items: FaqItem[]) {
+  if (items.length === 0) return undefined;
+
   return {
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({

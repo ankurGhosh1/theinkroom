@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/data/site";
-import { jsonLdGraph, personSchema, tattooParlorSchema } from "@/lib/schema";
+import { siteGraph } from "@/lib/schema";
 
 const inter = Inter({ subsets: ["latin"] });
 const playfairDisplay = Playfair_Display({
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
 
   title: {
-    default: "The Ink Room | Custom Tattoo Studio in Kolkata",
+    default: "The Ink Room | Tattoo Studio in Kolkata",
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "The Ink Room is a custom tattoo studio in Behala, Kolkata led by Soniya, offering hygienic, custom tattoos and tattoo making training.",
+    "The Ink Room is a tattoo studio in Behala, Kolkata led by Soniya, offering hygienic, custom tattoos and tattoo making training.",
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.founder.name }],
   creator: siteConfig.founder.name,
@@ -78,27 +78,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Site-wide business + artist entity. Page-level schema references these by
-  // @id rather than repeating them.
-  const globalSchema = jsonLdGraph(
-    tattooParlorSchema({
-      images: ["/img/tattoo16.jpg", "/img/tattoo1.jpg", "/img/tattoo9.jpg"],
-    }),
-    personSchema(),
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.name,
-      publisher: { "@id": `${siteConfig.url}/#business` },
-      inLanguage: "en-IN",
-    }
-  );
-
   return (
     <html lang="en-IN" className="dark">
       <body className={`${inter.className} ${playfairDisplay.variable}`}>
-        <JsonLd data={globalSchema} />
+        {/* Site-wide WebSite, TattooParlor and Person. Page-level schema
+            refers to these by @id rather than repeating them. */}
+        <JsonLd data={siteGraph()} />
         <Analytics />
         <Navbar />
         <div>{children}</div>

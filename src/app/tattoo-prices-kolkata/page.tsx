@@ -10,7 +10,12 @@ import { ServicePricing } from "@/components/ServicePricing";
 import type { FaqItem } from "@/components/Faq";
 import { serviceAreas } from "@/data/serviceAreas";
 import { siteConfig, whatsappLink } from "@/data/site";
-import { faqSchema, jsonLdGraph } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  jsonLdGraph,
+  webPageSchema,
+} from "@/lib/schema";
 
 const { pricing } = siteConfig;
 const depositRule = `For tattoos above ${pricing.depositThreshold}, we take a ${pricing.depositPercent} deposit, which is deducted from the final amount.`;
@@ -24,12 +29,14 @@ const sizeRanges = pricing.typicalRanges.filter(
 // Show the price columns only once at least one piece has a price.
 const piecesHavePrices = pricing.recentPieces.some((piece) => piece.price);
 
+const path = "/tattoo-prices-kolkata";
+
 export const metadata = createPageMetadata({
   title: "Tattoo Price in Kolkata | Typical Costs",
   description:
     "Tattoo price in Kolkata at The Ink Room: tiny pieces ₹599 to ₹799, 1 to 3 inches around ₹1,500. What a session includes and how to get a quote.",
   image: "/img/tattoo9.jpg",
-  url: "/tattoo-prices-kolkata",
+  url: path,
 });
 
 const priceFaq: FaqItem[] = [
@@ -74,9 +81,21 @@ const bullet =
 const lead = "text-neutral-100 font-bold";
 
 export default function TattooPricesKolkata() {
+  // No Offer, Product or price markup on this page: the prices are typical
+  // ranges, not fixed rates. The WebPage carries no description, so no figure
+  // appears in this page's structured data outside the visible FAQ text.
+  const schema = jsonLdGraph(
+    webPageSchema({ name: "Tattoo Price in Kolkata", path }),
+    breadcrumbSchema(path, [
+      { name: "Home", path: "/" },
+      { name: "Tattoo Prices", path },
+    ]),
+    faqSchema(priceFaq)
+  );
+
   return (
     <>
-      <JsonLd data={jsonLdGraph(faqSchema(priceFaq))} />
+      <JsonLd data={schema} />
 
       <section className="pt-40 pb-12">
         <Container>

@@ -15,7 +15,7 @@ interface CtaProps {
 
 export const Cta = ({
   title = "Ready to get a tattoo?",
-  description = "Contact us today to schedule your appointment and start your tattoo journey!",
+  description = "Send us your idea on WhatsApp, with a rough size and where on your body you want it. Soniya will reply with a plan and a price.",
   buttonText = "Connect on Whatsapp",
   whatsappMessage = "Hey I need a tattoo",
   showContactOptions = false,

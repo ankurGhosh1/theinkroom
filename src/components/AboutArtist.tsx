@@ -84,6 +84,17 @@ export const AboutArtist = () => {
                 Learn tattooing with Soniya
               </Link>
             </div>
+
+            <p className="mt-6">
+              <a
+                href={siteConfig.founder.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-500 hover:text-red-400 transition-colors"
+              >
+                Follow {siteConfig.founder.name} on Instagram
+              </a>
+            </p>
           </div>
         </div>
       </Container>

@@ -10,10 +10,11 @@ import { createPageMetadata } from "@/components/Metadata";
 import { getPostBySlug, getPostSlugs, getRelatedPosts } from "@/lib/content";
 import { siteConfig } from "@/data/site";
 import {
-  articleSchema,
+  blogPostingSchema,
   breadcrumbSchema,
   faqSchema,
   jsonLdGraph,
+  webPageSchema,
 } from "@/lib/schema";
 
 export const dynamicParams = false;
@@ -54,7 +55,15 @@ export default async function BlogPostPage({
   const path = `/blog/${post.slug}`;
 
   const schema = jsonLdGraph(
-    articleSchema({
+    webPageSchema({ name: post.title, path, description: post.description }),
+    // The visible trail stops at "Blog"; the last crumb is this post, as the
+    // URL path has it.
+    breadcrumbSchema(path, [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: post.title, path },
+    ]),
+    blogPostingSchema({
       headline: post.title,
       description: post.description,
       path,
@@ -62,12 +71,7 @@ export default async function BlogPostPage({
       publishedAt: post.publishedAt,
       updatedAt: post.updatedAt,
     }),
-    faqSchema(post.faq),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog" },
-      { name: post.title, path },
-    ])
+    faqSchema(post.faq)
   );
 
   const updated = new Date(post.updatedAt).toLocaleDateString("en-IN", {

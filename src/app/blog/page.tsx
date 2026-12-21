@@ -7,14 +7,17 @@ import { createPageMetadata } from "@/components/Metadata";
 import { getPosts } from "@/lib/content";
 import type { PostCategory, PostSummary } from "@/lib/content";
 import { siteConfig } from "@/data/site";
-import { breadcrumbSchema, jsonLdGraph } from "@/lib/schema";
+import { breadcrumbSchema, jsonLdGraph, webPageSchema } from "@/lib/schema";
+
+const path = "/blog";
+const description =
+  "Practical tattoo advice from The Ink Room, Kolkata: aftercare for Indian weather, how tattoo pricing works, choosing an artist, fine line styles, cover-ups and first-tattoo guidance.";
 
 export const metadata = createPageMetadata({
   title: "Tattoo Blog: Aftercare, Pricing, Styles & Advice",
-  description:
-    "Practical tattoo advice from The Ink Room, Kolkata: aftercare for Indian weather, how tattoo pricing works, choosing an artist, fine line styles, cover-ups and first-tattoo guidance.",
+  description,
   image: "/img/tattoo2.jpg",
-  url: "/blog",
+  url: path,
 });
 
 /** Display order for the category groups on this page. */
@@ -38,28 +41,30 @@ export default async function BlogHub() {
   const posts = await getPosts();
   const groups = groupByCategory(posts);
 
+  // The hub is a CollectionPage listing the visible post cards. Each post's
+  // full BlogPosting lives on the post's own page; here they are list items
+  // only, so no half-filled article nodes ship from this page.
   const schema = jsonLdGraph(
-    breadcrumbSchema([
+    webPageSchema({
+      type: "CollectionPage",
+      name: "Tattoo Blog: Aftercare, Pricing, Styles & Advice",
+      path,
+      description,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: posts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: post.title,
+          url: `${siteConfig.url}/blog/${post.slug}`,
+        })),
+      },
+    }),
+    // No visible breadcrumb on this page, so the trail follows the URL path.
+    breadcrumbSchema(path, [
       { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog" },
-    ]),
-    {
-      "@type": "Blog",
-      "@id": `${siteConfig.url}/blog`,
-      name: `${siteConfig.name} Blog`,
-      url: `${siteConfig.url}/blog`,
-      inLanguage: "en-IN",
-      isPartOf: { "@id": `${siteConfig.url}/#website` },
-      publisher: { "@id": `${siteConfig.url}/#business` },
-      blogPost: posts.map((post) => ({
-        "@type": "BlogPosting",
-        headline: post.title,
-        url: `${siteConfig.url}/blog/${post.slug}`,
-        datePublished: post.publishedAt,
-        dateModified: post.updatedAt,
-        author: { "@id": `${siteConfig.url}/#soniya` },
-      })),
-    }
+      { name: "Blog", path },
+    ])
   );
 
   return (
