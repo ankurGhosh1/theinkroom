@@ -16,7 +16,6 @@ import {
 } from "@/data/site";
 import {
   breadcrumbSchema,
-  businessAreaServed,
   faqSchema,
   jsonLdGraph,
   webPageSchema,
@@ -29,13 +28,13 @@ import {
  * Google already ranks.
  *
  * The TattooParlor (LocalBusiness) node, with address, geo, hours, telephone
- * and sameAs, is emitted site-wide by the root layout; this page attaches to
- * it by @id rather than repeating it.
+ * and sameAs, is emitted site-wide by the root layout; this page refers to it
+ * by @id rather than repeating it.
  */
 
 const path = "/tattoo-parlour-in-kolkata";
 const description =
-  "Looking for a tattoo studio in Kolkata? The Ink Room is an appointment-only tattoo shop in Behala. Custom designs by Soniya, at the studio or at home.";
+  "Looking for a tattoo studio in Kolkata? The Ink Room is an appointment-only tattoo shop in Behala. Your own design by Soniya, at the studio or at home.";
 
 const { pricing, startingPrice } = siteConfig;
 const address = formattedAddress();
@@ -75,7 +74,7 @@ const studioFaq: FaqItem[] = [
   {
     question: "How is The Ink Room different from other tattoo shops in Kolkata?",
     answer:
-      "It is one artist, start to finish. Soniya designs and tattoos every piece herself, so your idea is never handed to whoever happens to be free. It is an all-female, appointment-only studio with one client at a time, every design is custom with no flash catalogue, and you can choose the studio or your own home. It is not the cheapest option in the city, and it does not try to be. You are paying for time, privacy and a design made for you.",
+      "It is one artist, start to finish. Soniya designs and tattoos every piece herself, so your idea is never handed to whoever happens to be free. It is an all-female, appointment-only studio with one client at a time, every design is drawn from scratch with no flash catalogue, and you can choose the studio or your own home. It is not the cheapest option in the city, and it does not try to be. You are paying for time, privacy and a design made for you.",
   },
   {
     question: "Do you offer at-home tattoo sessions?",
@@ -94,15 +93,11 @@ const link = "text-red-500 hover:text-red-400 transition-colors";
 export default function TattooStudioKolkata() {
   const schema = jsonLdGraph(
     webPageSchema({ name: "Tattoo Studio in Kolkata", path, description }),
-    businessAreaServed([
-      "Kolkata",
-      ...serviceAreas.map((area) => `${area.name}, Kolkata`),
-    ]),
-    faqSchema(studioFaq),
-    breadcrumbSchema([
+    breadcrumbSchema(path, [
       { name: "Home", path: "/" },
       { name: "Tattoo Studio in Kolkata", path },
-    ])
+    ]),
+    faqSchema(studioFaq)
   );
 
   return (
@@ -131,7 +126,7 @@ export default function TattooStudioKolkata() {
               Tattoo Studio in Kolkata
             </h1>
             <p className="text-neutral-300 text-lg md:text-xl leading-relaxed mb-6">
-              The Ink Room is a custom tattoo studio in Kolkata, run by one
+              The Ink Room is a tattoo studio in Kolkata, run by one
               artist, {siteConfig.founder.name}. The studio is in Behala, and
               Behala Chowrasta is the nearest major landmark. It is all-female
               and appointment only, with one client in the room at a time. You can come to the studio, or{" "}
@@ -307,7 +302,7 @@ export default function TattooStudioKolkata() {
             <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
               <div className="border-t border-neutral-800 pt-6">
                 <h3 className="text-xl font-serif font-bold text-neutral-100 mb-3">
-                  Custom tattoos
+                  Your own design
                 </h3>
                 <p className="text-neutral-400 leading-relaxed">
                   Every piece is drawn from scratch and tattooed by{" "}

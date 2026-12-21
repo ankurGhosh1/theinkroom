@@ -34,7 +34,12 @@ export const Faq = ({ items = faqdata }: Readonly<FaqProps>) => {
                       } w-5 h-5 text-red-500`}
                     />
                   </DisclosureButton>
-                  <DisclosurePanel className="px-4 pt-4 pb-2 text-neutral-400">
+                  {/* unmount={false}: closed answers stay in the server HTML,
+                      hidden with CSS, so crawlers see what FAQPage JSON-LD says. */}
+                  <DisclosurePanel
+                    unmount={false}
+                    className="px-4 pt-4 pb-2 text-neutral-400"
+                  >
                     {item.answer}
                   </DisclosurePanel>
                 </>

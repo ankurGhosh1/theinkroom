@@ -12,8 +12,15 @@ import { Cta } from "@/components/Cta";
 import { JsonLd } from "@/components/JsonLd";
 import { createPageMetadata } from "@/components/Metadata";
 import type { FaqItem } from "@/components/Faq";
-import { faqSchema, jsonLdGraph } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  jsonLdGraph,
+  webPageSchema,
+} from "@/lib/schema";
 import { siteConfig } from "@/data/site";
+
+const title = "Tattoo Artist in Kolkata – Soniya | The Ink Room";
 
 export const metadata = createPageMetadata({
   // The root segment does not inherit the layout's title template, so the
@@ -21,7 +28,7 @@ export const metadata = createPageMetadata({
   // The homepage targets "tattoo artist in Kolkata". The studio/shop/parlour
   // cluster is owned by /tattoo-parlour-in-kolkata and "female tattoo artist
   // in Kolkata" by /female-tattoo-artist-kolkata.
-  title: "Tattoo Artist in Kolkata – Soniya | The Ink Room",
+  title,
   description: siteConfig.description,
   image: "/img/tattoo16.jpg",
   url: "/",
@@ -73,7 +80,17 @@ const homeFaq: FaqItem[] = [
 export default function Home() {
   return (
     <>
-      <JsonLd data={jsonLdGraph(faqSchema(homeFaq))} />
+      <JsonLd
+        data={jsonLdGraph(
+          webPageSchema({
+            name: title,
+            path: "/",
+            description: siteConfig.description,
+          }),
+          breadcrumbSchema("/", [{ name: "Home", path: "/" }]),
+          faqSchema(homeFaq)
+        )}
+      />
 
       <Hero />
       <Stats />

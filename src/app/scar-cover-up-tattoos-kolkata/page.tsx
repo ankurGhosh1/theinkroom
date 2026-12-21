@@ -6,7 +6,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { createPageMetadata } from "@/components/Metadata";
 import type { FaqItem } from "@/components/Faq";
 import { siteConfig, whatsappLink } from "@/data/site";
-import { faqSchema, jsonLdGraph, serviceSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  jsonLdGraph,
+  kolkataPlace,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
 /*
  * Health-adjacent page (see CLAUDE.md). No medical claims about scar healing
@@ -73,11 +80,17 @@ const bullet =
 
 export default function ScarCoverUpTattoosKolkata() {
   const schema = jsonLdGraph(
+    webPageSchema({ name: "Scar Cover-Up Tattoos in Kolkata", path, description }),
+    breadcrumbSchema(path, [
+      { name: "Home", path: "/" },
+      { name: "Scar Cover-Ups", path },
+    ]),
     serviceSchema({
       name: "Scar cover-up tattoos in Kolkata",
       serviceType: "Scar cover-up tattooing",
       path,
       description,
+      areaServed: kolkataPlace(),
     }),
     faqSchema(scarFaq)
   );

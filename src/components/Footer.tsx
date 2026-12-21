@@ -2,7 +2,7 @@ import Link from "next/link";
 import React from "react";
 import { Container } from "@/components/Container";
 import { Dancing_Script } from "next/font/google";
-import { PhoneIcon } from "@heroicons/react/24/solid";
+import { PhoneIcon, UserCircleIcon } from "@heroicons/react/24/solid";
 import {
   siteConfig,
   formattedAddress,
@@ -12,6 +12,32 @@ import {
 import { serviceAreas } from "@/data/serviceAreas";
 
 const dancingScript = Dancing_Script({ subsets: ["latin"], weight: "700" });
+
+// Heroicons has no brand icons, so the Instagram glyph is drawn inline. It
+// uses currentColor, so it takes the link's colour and hover state.
+function InstagramIcon({ className }: Readonly<{ className?: string }>) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+      <circle cx="12" cy="12" r="4.25" />
+      <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+// Icons shown beside each social profile's name.
+const socialIcons: Record<string, typeof InstagramIcon | undefined> = {
+  Instagram: InstagramIcon,
+};
 
 export function Footer() {
   const navigation = [
@@ -53,21 +79,37 @@ export function Footer() {
               appointments across the city.
             </p>
 
-            {siteConfig.social.length > 0 && (
-              <div className="flex flex-wrap gap-4 mt-6">
-                {siteConfig.social.map((profile) => (
+            {/* Studio profiles, then Soniya's own Instagram as "Artist". */}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-6">
+              {siteConfig.social.map((profile) => {
+                const Icon = socialIcons[profile.name];
+                return (
                   <a
                     key={profile.name}
                     href={profile.url}
                     target="_blank"
-                    rel="noopener"
-                    className="text-neutral-400 hover:text-red-500 transition-colors"
+                    rel="noopener noreferrer"
+                    aria-label={`${siteConfig.name} on ${profile.name}`}
+                    className="inline-flex items-center gap-2 text-neutral-400 hover:text-red-500 transition-colors"
                   >
+                    {Icon && <Icon className="w-4 h-4" />}
                     {profile.name}
                   </a>
-                ))}
-              </div>
-            )}
+                );
+              })}
+              {siteConfig.founder.instagram && (
+                <a
+                  href={siteConfig.founder.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${siteConfig.founder.name}, the artist, on Instagram`}
+                  className="inline-flex items-center gap-2 text-neutral-400 hover:text-red-500 transition-colors"
+                >
+                  <UserCircleIcon className="w-4 h-4" aria-hidden="true" />
+                  Artist
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Contact block — real, crawlable NAP */}
