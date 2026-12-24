@@ -5,7 +5,7 @@ const atHomeMinimum = siteConfig.pricing.atHomeMinimum;
 
 /** Every area page links back to the hub from its transport paragraph. */
 const studioLink: InlineLink[] = [
-  { text: "our tattoo studio in Kolkata", href: "/tattoo-parlour-in-kolkata" },
+  { text: "our tattoo parlour in Kolkata", href: "/tattoo-parlour-in-kolkata" },
 ];
 
 export type ServiceArea = {
@@ -87,7 +87,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "This is where the studio is, so there is no travel charge and no at-home setup needed, though at-home sessions are still available if you would rather be tattooed at home.",
     },
     transport:
-      "The Joka–Esplanade metro line runs straight through Behala along Diamond Harbour Road, with stops at Behala Bazar, Behala Chowrasta and Sakherbazar. Buses and autos along Diamond Harbour Road and James Long Sarani connect the whole area, so our tattoo studio in Kolkata is a short trip from anywhere in Behala, and parking is generally easier here than in central Kolkata.",
+      "The Joka–Esplanade metro line runs straight through Behala along Diamond Harbour Road, with stops at Behala Bazar, Behala Chowrasta and Sakherbazar. Buses and autos along Diamond Harbour Road and James Long Sarani connect the whole area, so our tattoo parlour in Kolkata is a short trip from anywhere in Behala, and parking is generally easier here than in central Kolkata.",
     links: studioLink,
     sessionNote:
       "For studio sessions, come having eaten a proper meal and wear something that gives easy access to the placement: a loose sleeve for forearm work, a vest for shoulder or back pieces. Bring a valid photo ID showing you are 18 or over.",
@@ -118,7 +118,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Roughly 6 km from the Behala studio, usually 20 to 25 minutes depending on traffic on Diamond Harbour Road and Prince Anwar Shah Road.",
     },
     transport:
-      "Mahanayak Uttam Kumar (Tollygunge) metro on the Blue Line is the main landmark, and the area is well connected by bus along Deshpran Sasmal Road and Prince Anwar Shah Road. If you would rather come to our tattoo studio in Kolkata, it is a single short cab ride.",
+      "Mahanayak Uttam Kumar (Tollygunge) metro on the Blue Line is the main landmark, and the area is well connected by bus along Deshpran Sasmal Road and Prince Anwar Shah Road. If you would rather come to our tattoo parlour in Kolkata, it is a single short cab ride.",
     links: studioLink,
     sessionNote:
       "For an at-home session, clear a table and a chair near a power point with decent light. A dining table works better than a bed. The full sterile kit comes with us, so you do not need to arrange anything beyond space and a clean surface.",
@@ -149,7 +149,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "About 9 km from the Behala studio, typically 30 to 40 minutes depending on the Rashbehari and Kalighat crossings.",
     },
     transport:
-      "Kalighat and Jatin Das Park metro stations on the Blue Line both serve this area, and Rashbehari Avenue is one of the main east–west arteries in South Kolkata. If you would rather visit our tattoo studio in Kolkata, the metro to Tollygunge plus a short cab is the simplest route.",
+      "Kalighat and Jatin Das Park metro stations on the Blue Line both serve this area, and Rashbehari Avenue is one of the main east–west arteries in South Kolkata. If you would rather visit our tattoo parlour in Kolkata, the metro to Tollygunge plus a short cab is the simplest route.",
     links: studioLink,
     sessionNote:
       "A lot of homes in this area are older flats with tight staircases and limited natural light. Mention the floor and whether there is a lift when booking, and set aside a spot near a window or a good overhead light, since clean line work depends heavily on lighting.",
@@ -180,7 +180,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Roughly 11 km from the Behala studio, usually 35 to 45 minutes, longer if it lands during Gariahat market hours.",
     },
     transport:
-      "Ballygunge railway station serves the area, and the Gariahat flyover connects it to both Rashbehari and the EM Bypass. Buses along Gariahat Road and Southern Avenue are frequent, and the area is a short ride from the Kalighat and Rabindra Sarobar metro stations. If you would rather come to us, our tattoo studio in Kolkata is in Behala, to the south-west.",
+      "Ballygunge railway station serves the area, and the Gariahat flyover connects it to both Rashbehari and the EM Bypass. Buses along Gariahat Road and Southern Avenue are frequent, and the area is a short ride from the Kalighat and Rabindra Sarobar metro stations. If you would rather come to us, our tattoo parlour in Kolkata is in Behala, to the south-west.",
     links: studioLink,
     sessionNote:
       "Book a slot outside peak market hours if you can, since arriving in gridlock eats into session time. Clear a table near a power point, and if you live above the second floor without a lift, mention it while booking so the kit can be packed accordingly.",
@@ -211,7 +211,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "About 10 km from the Behala studio, generally 35 to 45 minutes via Prince Anwar Shah Road or the Bypass depending on the hour.",
     },
     transport:
-      "Jadavpur railway station and the 8B bus stand are the two main hubs, with buses and autos running constantly along Raja Subodh Chandra Mallick Road. The area connects easily to Tollygunge metro if you would rather visit our tattoo studio in Kolkata, which is in Behala.",
+      "Jadavpur railway station and the 8B bus stand are the two main hubs, with buses and autos running constantly along Raja Subodh Chandra Mallick Road. The area connects easily to Tollygunge metro if you would rather visit our tattoo parlour in Kolkata, which is in Behala.",
     links: studioLink,
     sessionNote:
       "If this is your first tattoo, eat properly beforehand and skip alcohol for a day before the session, as it thins the blood and makes the skin harder to work on. Shared flats and hostels are fine as long as there is a table, a chair and a power point in a room that can stay undisturbed for the sitting.",
@@ -242,7 +242,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Around 12 km from the Behala studio via Taratala and Hastings, usually 35 to 50 minutes depending on the time of day.",
     },
     transport:
-      "Park Street, Maidan and Esplanade metro stations on the Blue Line all serve this area, and Esplanade is the main bus interchange for the city. Getting to our tattoo studio in Kolkata, in Behala, is straightforward by cab down Diamond Harbour Road.",
+      "Park Street, Maidan and Esplanade metro stations on the Blue Line all serve this area, and Esplanade is the main bus interchange for the city. Getting to our tattoo parlour in Kolkata, in Behala, is straightforward by cab down Diamond Harbour Road.",
     links: studioLink,
     sessionNote:
       "Parking is the main constraint in this area, so share a location pin and mention where the vehicle can stop. If you are in a serviced apartment or hotel, clear the arrangement with reception in advance so there is no problem at the door with equipment cases.",
@@ -273,7 +273,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Roughly 20 km from the Behala studio, usually 50 to 70 minutes, which makes this a plan-ahead booking rather than a same-day one.",
     },
     transport:
-      "The Green Line metro runs through Salt Lake with stations at Salt Lake Sector V, Karunamoyee, Central Park, City Centre and Bengal Chemical, connecting through to Sealdah and Howrah Maidan. Wide internal roads mean parking is rarely an issue. Coming to our tattoo studio in Kolkata from here means crossing the whole city to Behala, which is exactly what the at-home service is for.",
+      "The Green Line metro runs through Salt Lake with stations at Salt Lake Sector V, Karunamoyee, Central Park, City Centre and Bengal Chemical, connecting through to Sealdah and Howrah Maidan. Wide internal roads mean parking is rarely an issue. Coming to our tattoo parlour in Kolkata from here means crossing the whole city to Behala, which is exactly what the at-home service is for.",
     links: studioLink,
     sessionNote:
       "Because of the distance, sessions here are booked with a confirmed time slot rather than a loose window. Salt Lake flats generally have good natural light, so a spot near a window with a table and chair is ideal, and an evening session works fine with decent overhead lighting.",
@@ -304,7 +304,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Around 26 km from the Behala studio, realistically 60 to 80 minutes each way. Book at least a few days ahead so the slot can be blocked properly.",
     },
     transport:
-      "New Town is served by the Orange Line metro corridor and connects to the city via the Biswa Bangla Sarani and the Bypass. It is the closest of our service areas to the airport, which suits clients visiting Kolkata for a few days. It is also the longest trip to our tattoo studio in Kolkata, in Behala, so an at-home session usually makes more sense from here.",
+      "New Town is served by the Orange Line metro corridor and connects to the city via the Biswa Bangla Sarani and the Bypass. It is the closest of our service areas to the airport, which suits clients visiting Kolkata for a few days. It is also the longest trip to our tattoo parlour in Kolkata, in Behala, so an at-home session usually makes more sense from here.",
     links: studioLink,
     sessionNote:
       "Given the travel, confirm your design and placement over WhatsApp before the appointment date so the session starts with a stencil ready rather than a blank sheet. Most towers here require visitor entry to be cleared at the gate, so leave a note with security in advance.",
@@ -334,7 +334,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "About 22 km from the Behala studio, typically 55 to 75 minutes, since the route crosses the city north to south.",
     },
     transport:
-      "Dum Dum Junction is one of the busiest interchanges in Kolkata, combining the Blue Line metro with the suburban rail network. Jessore Road and the airport connect the area northwards, and Nagerbazar is the main local commercial hub. Behala, where our tattoo studio in Kolkata is, sits at the opposite end of the city.",
+      "Dum Dum Junction is one of the busiest interchanges in Kolkata, combining the Blue Line metro with the suburban rail network. Jessore Road and the airport connect the area northwards, and Nagerbazar is the main local commercial hub. Behala, where our tattoo parlour in Kolkata is, sits at the opposite end of the city.",
     links: studioLink,
     sessionNote:
       "Confirm the slot a day or two ahead so the cross-city travel can be planned around traffic. Set up in a room with a table, a chair and a power point that can stay closed off for the sitting. Dum Dum's older buildings can be tight on space, so mention the floor and lift access when booking.",
@@ -365,7 +365,7 @@ export const serviceAreas: ServiceArea[] = [
       note: "Roughly 12 km from the Behala studio via Taratala and the Vidyasagar Setu, usually 30 to 45 minutes, comparable to Gariahat despite being across the river.",
     },
     transport:
-      "Howrah Station is the main rail terminus for the region, and the Green Line metro now runs under the Hooghly connecting Howrah Maidan to Esplanade and Sealdah. The Vidyasagar Setu is the most direct road link to our tattoo studio in Kolkata on the Behala side.",
+      "Howrah Station is the main rail terminus for the region, and the Green Line metro now runs under the Hooghly connecting Howrah Maidan to Esplanade and Sealdah. The Vidyasagar Setu is the most direct road link to our tattoo parlour in Kolkata on the Behala side.",
     links: studioLink,
     sessionNote:
       "Share a location pin when booking, since Howrah's lanes are harder to navigate by address alone than most parts of Kolkata. Clear a table and chair near a power point, and if the building has no lift, mention the floor so the equipment can be packed down accordingly.",
@@ -397,7 +397,7 @@ export const serviceAreas: ServiceArea[] = [
       note: `About 6 km from the Behala studio, usually 20 to 30 minutes straight down Diamond Harbour Road. At-home sessions in Joka have a ${atHomeMinimum} minimum, and the full quote is confirmed on WhatsApp before anything is booked.`,
     },
     transport:
-      "Joka is the first station on the Purple Line (Joka–Esplanade), and Behala Chowrasta is three stops up the line via Thakurpukur and Sakherbazar, a quick, traffic-free way to reach our tattoo studio in Kolkata. Buses and autos run the length of Diamond Harbour Road, which is the main artery for the whole area.",
+      "Joka is the first station on the Purple Line (Joka–Esplanade), and Behala Chowrasta is three stops up the line via Thakurpukur and Sakherbazar, a quick, traffic-free way to reach our tattoo parlour in Kolkata. Buses and autos run the length of Diamond Harbour Road, which is the main artery for the whole area.",
     links: studioLink,
     sessionNote:
       "For an at-home session, pick a room with a table at working height, a chair, a power point and either daylight or a strong white lamp. Several of the newer complexes along Diamond Harbour Road register visitors at the gate, so let security know an appointment is expected and the setup is not held up downstairs.",
@@ -466,7 +466,7 @@ export const serviceAreas: ServiceArea[] = [
       note: `Roughly 3 km from the Behala studio, usually 10 to 15 minutes along Diamond Harbour Road. At-home sessions in Thakurpukur have a ${atHomeMinimum} minimum.`,
     },
     transport:
-      "Thakurpukur Metro is two stops from Behala Chowrasta on the Purple Line, via Sakherbazar, and buses and autos run along Diamond Harbour Road all day, so our tattoo studio in Kolkata is an easy trip either way. After a long studio sitting, the metro is the easier way home than the evening traffic on the main road.",
+      "Thakurpukur Metro is two stops from Behala Chowrasta on the Purple Line, via Sakherbazar, and buses and autos run along Diamond Harbour Road all day, so our tattoo parlour in Kolkata is an easy trip either way. After a long studio sitting, the metro is the easier way home than the evening traffic on the main road.",
     links: studioLink,
     sessionNote:
       "For a long studio sitting, eat a proper meal beforehand and bring water and something to pass the time, as larger pieces can run for several hours. For at-home work, clear a table near a power point in a room that can stay closed off, and share a location pin if you are in one of the lanes off the main road.",
@@ -530,7 +530,7 @@ export const serviceAreas: ServiceArea[] = [
       note: `About 5 km from the Behala studio via Diamond Harbour Road and Taratala, usually 15 to 25 minutes depending on the Taratala crossing. At-home sessions in New Alipore have a ${atHomeMinimum} minimum.`,
     },
     transport:
-      "New Alipore station is on the Budge Budge line of the Sealdah South suburban network, and Taratala on the Purple Line is the nearest metro stop, two stops from Behala Chowrasta. By road, Diamond Harbour Road and Taratala Road link the area straight to our tattoo studio in Kolkata.",
+      "New Alipore station is on the Budge Budge line of the Sealdah South suburban network, and Taratala on the Purple Line is the nearest metro stop, two stops from Behala Chowrasta. By road, Diamond Harbour Road and Taratala Road link the area straight to our tattoo parlour in Kolkata.",
     links: studioLink,
     sessionNote:
       "Pick the room with the best natural light and have a table at working height near a power point. If there are pets in the house, keep them in another room for the session (fur and a sterile field do not mix), and let anyone else at home know the room needs to stay undisturbed.",

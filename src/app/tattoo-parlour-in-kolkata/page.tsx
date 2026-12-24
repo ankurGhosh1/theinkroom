@@ -34,7 +34,7 @@ import {
 
 const path = "/tattoo-parlour-in-kolkata";
 const description =
-  "Looking for a tattoo studio in Kolkata? The Ink Room is an appointment-only tattoo shop in Behala. Your own design by Soniya, at the studio or at home.";
+  "Looking for a tattoo studio or tattoo parlour in Kolkata? The Ink Room is a private, all-female, appointment-only tattoo shop in Behala, run by Soniya.";
 
 const { pricing, startingPrice } = siteConfig;
 const address = formattedAddress();
@@ -92,10 +92,14 @@ const link = "text-red-500 hover:text-red-400 transition-colors";
 
 export default function TattooStudioKolkata() {
   const schema = jsonLdGraph(
-    webPageSchema({ name: "Tattoo Studio in Kolkata", path, description }),
+    webPageSchema({
+      name: "Tattoo Parlour and Studio in Kolkata",
+      path,
+      description,
+    }),
     breadcrumbSchema(path, [
       { name: "Home", path: "/" },
-      { name: "Tattoo Studio in Kolkata", path },
+      { name: "Tattoo Parlour and Studio in Kolkata", path },
     ]),
     faqSchema(studioFaq)
   );
@@ -115,7 +119,9 @@ export default function TattooStudioKolkata() {
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li className="text-neutral-300">Tattoo Studio in Kolkata</li>
+                <li className="text-neutral-300">
+                  Tattoo Parlour and Studio in Kolkata
+                </li>
               </ol>
             </nav>
 
@@ -123,18 +129,20 @@ export default function TattooStudioKolkata() {
               Behala · Kolkata
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-neutral-100 leading-tight mb-6">
-              Tattoo Studio in Kolkata
+              Tattoo Parlour and Studio in Kolkata
             </h1>
             <p className="text-neutral-300 text-lg md:text-xl leading-relaxed mb-6">
-              The Ink Room is a tattoo studio in Kolkata, run by one
-              artist, {siteConfig.founder.name}. The studio is in Behala, and
-              Behala Chowrasta is the nearest major landmark. It is all-female
-              and appointment only, with one client in the room at a time. You can come to the studio, or{" "}
-              {siteConfig.founder.name} can bring the full sterile setup to your
-              home.
+              The Ink Room is a tattoo studio in Kolkata run by one artist,{" "}
+              {siteConfig.founder.name}. If you want a tattoo parlour in Kolkata
+              without a busy shop floor, ours is private, all-female and by
+              appointment.
             </p>
             <p className="text-neutral-400 text-lg leading-relaxed mb-8">
-              Some people call it a tattoo shop, some a tattoo parlour. Either
+              The studio is in Behala, and Behala Chowrasta is the nearest major
+              landmark. There is one client in the room at a time. You can come
+              to the studio, or {siteConfig.founder.name} can bring the full
+              sterile setup to your home. Some people call it a tattoo shop,
+              some a tattoo parlour. Either
               way, this page covers what you need before you book: where we
               are, how to get here, what we do, and how booking works. Every
               design is drawn from scratch for you, in fine line, script,
@@ -156,7 +164,7 @@ export default function TattooStudioKolkata() {
       <section className="py-20 border-y border-neutral-800" id="studio">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <h2 className={h2}>Our studio in Behala</h2>
+            <h2 className={h2}>Our tattoo parlour in Behala, Kolkata</h2>
             <p className={p}>
               The studio is a private room with a proper artist chair, good
               lighting and a sterilisation station. There is no shopfront and
